@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Birthday Letter Surprise</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffdce5,#dff7ff);
+    overflow:hidden;
+}
+
+/* Floating Hearts */
+.heart{
+    position:absolute;
+    color:white;
+    font-size:22px;
+    animation:float 6s linear infinite;
+    opacity:0.8;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh) scale(0);
+    }
+    100%{
+        transform:translateY(-120px) scale(1.5);
+    }
+}
+
+/* Envelope */
+.envelope{
+    position:relative;
+    width:340px;
+    height:230px;
+    cursor:pointer;
+    transition:0.5s;
+}
+
+.envelope:hover{
+    transform:scale(1.05);
+}
+
+.base{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#ffb6c1;
+    border-radius:18px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.2);
+}
+
+.flap{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#ff8fab;
+    clip-path:polygon(0 0, 50% 55%, 100% 0);
+    transform-origin:top;
+    transition:1s;
+    z-index:3;
+}
+
+/* Letter */
+.letter{
+    position:absolute;
+    width:92%;
+    height:92%;
+    background:white;
+    left:4%;
+    top:4%;
+    border-radius:20px;
+    padding:25px;
+    text-align:center;
+    transition:1s;
+    z-index:1;
+    overflow:hidden;
+}
+
+/* Bear */
+.bear{
+    font-size:90px;
+    opacity:0;
+    transform:translateY(40px);
+    transition:1s;
+}
+
+/* Note */
+.note{
+    margin-top:15px;
+    color:#6d4c41;
+    font-size:16px;
+    line-height:1.8;
+    opacity:0;
+    transition:1.2s;
+
+    /* Scrollable Text */
+    max-height:220px;
+    overflow-y:auto;
+    padding-right:8px;
+}
+
+/* Custom Scrollbar */
+.note::-webkit-scrollbar{
+    width:6px;
+}
+
+.note::-webkit-scrollbar-thumb{
+    background:#ffb6c1;
+    border-radius:10px;
+}
+
+/* Open Animation */
+.open .flap{
+    transform:rotateX(180deg);
+}
+
+.open .letter{
+    transform:translateY(-180px);
+    height:520px;
+}
+
+.open .bear{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.open .note{
+    opacity:1;
+}
+
+/* Background Glow */
+.glow{
+    position:absolute;
+    width:350px;
+    height:350px;
+    background:rgba(255,255,255,0.35);
+    border-radius:50%;
+    filter:blur(80px);
+    z-index:-1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<div class="heart" style="left:10%; animation-delay:0s;">♡</div>
+<div class="heart" style="left:30%; animation-delay:2s;">♡</div>
+<div class="heart" style="left:70%; animation-delay:4s;">♡</div>
+<div class="heart" style="left:85%; animation-delay:1s;">♡</div>
+
+<div class="envelope" onclick="openLetter()">
+
+    <div class="flap"></div>
+    <div class="base"></div>
+
+    <div class="letter">
+
+        <div class="bear">🧸</div>
+
+        <div class="note">
+            <strong>Dear Sitara 💌</strong><br><br>
+
+            Happy Birthday to the best sister ever! 🎂✨<br>
+            May Allah fill your life with endless happiness,
+            success, and beautiful moments.<br><br>
+
+            Thank you so much for being the most understanding
+            and caring sister. Tum ek haseen tohfa ho,
+            aur tumhara hum sab ke liye sochna tumhein
+            iss duniya mein sab se mukhtalif banata hai. 🤍<br><br>
+
+            Meri tamam duaein hamesha tumhare saath hain.
+            Happy Birthday again! Khush raho hamesha 💖<br><br>
+
+            Stay blessed, keep smiling, and always remember
+            that you are deeply loved by all of us. 🌸✨
+            May every dream of yours come true and may
+            your heart always stay peaceful and happy. 💕
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function openLetter(){
+    document.querySelector(".envelope").classList.toggle("open");
+}
+</script>
+
+</body>
+</html>
